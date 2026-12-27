@@ -81,6 +81,13 @@ h3{font:700 24px/1.2 Raj,sans-serif}
 .escolhas span{display:block;aspect-ratio:16/9;background:center/cover}
 .escolhas b{display:block;font-weight:600;padding:7px 4px}
 
+.abas{display:flex;flex-wrap:wrap;gap:10px 16px;margin:28px 0 22px 6px}
+.abas .botao{padding:10px 24px;font-size:19px}
+.abas .botao::before{background:#2A2350}
+.abas .botao[aria-pressed=true]::before{background:linear-gradient(90deg,#8C5CFF,#FF4D6D)}
+.tela{display:block;border:1px solid var(--linha);border-radius:10px;overflow:hidden;background:#0B0A17;box-shadow:0 0 70px #8C5CFF40}
+.tela img{display:block;width:100%;height:auto}
+
 .dupla{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
 .dupla ul{list-style:none;padding:0;margin-top:12px}
 .dupla li{padding:9px 0 9px 32px;position:relative}
@@ -113,16 +120,23 @@ footer .meio{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-bet
 
 <nav><div class="meio">
 <a class="marca" href="#inicio"><img src="icone.png" alt="">Gamer Command Center</a>
-<a href="#recursos">Recursos</a><a href="#limites">O que faz e não faz</a><a href="#instalar">Instalar</a><a href="#driver">Driver</a><a class="sempre" href="#baixar">Baixar</a>
+<a href="#telas">Telas</a><a href="#recursos">Recursos</a><a href="#limites">O que faz e não faz</a><a href="#instalar">Instalar</a><a href="#driver">Driver</a><a class="sempre" href="#baixar">Baixar</a>
 </div></nav>
 
 <main id="inicio">
 <div class="abre meio">
 <h1>Gamer <span>Command</span> Center</h1>
 <p>Veja a temperatura e o FPS, teste cada peça, controle as ventoinhas, grave seus jogos e faça live. Tudo em um aplicativo só, para Windows.</p>
-<div class="acoes"><a class="botao" data-baixar href="#baixar">Baixar grátis</a><a class="botao leve" href="#recursos">Ver o que ele faz</a></div>
+<div class="acoes"><a class="botao" data-baixar href="#baixar">Baixar grátis</a><a class="botao leve" href="#telas">Ver por dentro</a></div>
 <p class="dados" data-versao>Para Windows 10 e 11, 64 bits</p>
 </div>
+
+<section id="telas"><div class="meio">
+<h2>Veja por dentro</h2>
+<div class="abas" id="abas"></div>
+<a class="tela" id="ampliar" href="telas/inicio.webp"><img id="tela" src="telas/inicio.webp" width="1920" height="1032" alt="Tela inicial do Gamer Command Center"></a>
+<p class="dados" id="legenda" aria-live="polite">Tela inicial: as peças do computador, com uso e temperatura na hora.</p>
+</div></section>
 
 <section id="recursos"><div class="meio">
 <h2>O que você faz com ele</h2>
@@ -228,6 +242,25 @@ fundos.forEach(([nome,arquivo],i)=>{
     lista.querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",o===b));
   };
   lista.append(b);
+});
+
+const telas=[["Início","inicio","Tela inicial: as peças do computador, com uso e temperatura na hora."],
+["Estabilidade","estabilidade","Teste de estabilidade: contagem de erros, temperatura, uso, frequência e consumo."],
+["Sensores","sensores","Sensores: cada peça com o seu gráfico e todas as leituras logo abaixo."],
+["Hardware","hardware","Hardware: as peças reconhecidas automaticamente."],
+["Jogos","jogos","Painel que fica por cima do jogo. O FPS aparece quando um jogo está aberto."],
+["Setups","setups","Setups: os seus computadores, com fotos e peças."],
+["Ajustes","ajustes","Ajustes: cores, textos e fundos do aplicativo."]];
+const abas=document.getElementById("abas"),tela=document.getElementById("tela");
+telas.forEach(([nome,arquivo,texto],i)=>{
+  const b=document.createElement("button");
+  b.type="button";b.className="botao";b.textContent=nome;b.setAttribute("aria-pressed",i===0);
+  b.onclick=()=>{
+    tela.src=document.getElementById("ampliar").href=`telas/${arquivo}.webp`;
+    tela.alt=texto;document.getElementById("legenda").textContent=texto;
+    abas.querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",o===b));
+  };
+  abas.append(b);
 });
 
 // A versão publicada mais nova vem do GitHub: publicar um instalador lá já atualiza esta página.
