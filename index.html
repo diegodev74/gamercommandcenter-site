@@ -81,6 +81,9 @@ h3{font:700 24px/1.2 Raj,sans-serif}
 .escolhas span{display:block;aspect-ratio:16/9;background:center/cover}
 .escolhas b{display:block;font-weight:600;padding:7px 4px}
 
+.botao svg{width:26px;height:26px;margin-right:11px;vertical-align:-5px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:480px){.bloco .botao{padding-left:24px;padding-right:24px;white-space:nowrap}}
+
 .abas{display:flex;flex-wrap:wrap;gap:10px 16px;margin:28px 0 22px 6px}
 .abas .botao{padding:10px 24px;font-size:19px}
 .abas .botao::before{background:#2A2350}
@@ -127,7 +130,7 @@ footer .meio{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-bet
 <div class="abre meio">
 <h1>Gamer <span>Command</span> Center</h1>
 <p>Veja a temperatura e o FPS, teste cada peça, controle as ventoinhas, grave seus jogos e faça live. Tudo em um aplicativo só, para Windows.</p>
-<div class="acoes"><a class="botao" data-baixar href="#baixar">Baixar grátis</a><a class="botao leve" href="#telas">Ver por dentro</a></div>
+<div class="acoes"><a class="botao" data-baixar href="#baixar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M12 16.5V20M7.5 20h9"/></svg><span>Baixar grátis</span></a><a class="botao leve" href="#telas">Ver por dentro</a></div>
 <p class="dados" data-versao>Para Windows 10 e 11, 64 bits</p>
 </div>
 
@@ -182,10 +185,10 @@ footer .meio{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-bet
 <h2>Baixar</h2>
 <div class="dupla">
 <div class="bloco" style="--cor:var(--ciano)"><h3>No computador</h3><p data-versao>Para Windows 10 e 11, 64 bits</p>
-<div class="acoes"><a class="botao" data-baixar href="https://github.com/diegodev74/gamercommandcenter-site/releases">Baixar grátis</a></div>
+<div class="acoes"><a class="botao" data-baixar href="https://github.com/diegodev74/gamercommandcenter-site/releases"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M12 16.5V20M7.5 20h9"/></svg><span>Baixar grátis</span></a></div>
 <p id="codigo" class="dados" hidden></p></div>
 <div class="bloco" id="android" style="--cor:var(--verde)"><h3>No celular Android</h3><p>Complementa o do computador: mostra uso e temperaturas ao vivo, o seu cadastro e os resultados dos testes.</p><p data-versao-android hidden></p>
-<div class="acoes"><a class="botao" data-android href="https://github.com/diegodev74/gamercommandcenter-site/releases">Baixar para Android</a></div>
+<div class="acoes"><a class="botao" data-android href="https://github.com/diegodev74/gamercommandcenter-site/releases"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg><span>Baixar para Android</span></a></div>
 <p id="codigo-android" class="dados" hidden></p></div>
 </div>
 <div class="acoes"><a class="botao leve" href="https://github.com/diegodev74/gamercommandcenter-site/releases">Todas as versões</a></div>
@@ -277,7 +280,7 @@ function mostrar(versoes,final,seletor,semArquivo,campoVersao,campoCodigo,comple
   let versao,arquivo;
   for(versao of versoes){arquivo=versao.assets.find(a=>a.name.toLowerCase().endsWith(final));if(arquivo)break}
   if(!arquivo){
-    botoes.forEach(b=>{b.textContent=semArquivo;b.removeAttribute("href");b.setAttribute("aria-disabled","true")});
+    botoes.forEach(b=>{b.querySelector("span").textContent=semArquivo;b.removeAttribute("href");b.setAttribute("aria-disabled","true")});
     return;
   }
   botoes.forEach(b=>b.href=arquivo.browser_download_url);
