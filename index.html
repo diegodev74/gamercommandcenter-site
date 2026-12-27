@@ -179,14 +179,20 @@ footer .meio{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-bet
 </div></section>
 
 <section id="baixar"><div class="meio">
-<h2>Baixar para Windows</h2>
-<p data-versao>Para Windows 10 e 11, 64 bits</p>
-<div class="acoes"><a class="botao" data-baixar href="https://github.com/diegodev74/gamercommandcenter-site/releases/latest">Baixar grátis</a><a class="botao leve" href="https://github.com/diegodev74/gamercommandcenter-site/releases">Todas as versões</a></div>
-<p id="codigo" class="dados" hidden></p>
+<h2>Baixar</h2>
+<div class="dupla">
+<div class="bloco" style="--cor:var(--ciano)"><h3>No computador</h3><p data-versao>Para Windows 10 e 11, 64 bits</p>
+<div class="acoes"><a class="botao" data-baixar href="https://github.com/diegodev74/gamercommandcenter-site/releases">Baixar grátis</a></div>
+<p id="codigo" class="dados" hidden></p></div>
+<div class="bloco" id="android" style="--cor:var(--verde)"><h3>No celular Android</h3><p>Complementa o do computador: mostra uso e temperaturas ao vivo, o seu cadastro e os resultados dos testes.</p><p data-versao-android hidden></p>
+<div class="acoes"><a class="botao" data-android href="https://github.com/diegodev74/gamercommandcenter-site/releases">Baixar para Android</a></div>
+<p id="codigo-android" class="dados" hidden></p></div>
+</div>
+<div class="acoes"><a class="botao leve" href="https://github.com/diegodev74/gamercommandcenter-site/releases">Todas as versões</a></div>
 </div></section>
 
 <section id="instalar"><div class="meio">
-<h2>Como instalar</h2>
+<h2>Como instalar no Windows</h2>
 <ol class="passos">
 <li class="bloco" style="--cor:var(--ciano)"><div><h3>Abra o arquivo que você baixou</h3><p>O navegador pode avisar que o arquivo não é baixado com frequência. Escolha manter o arquivo, se ele veio desta página.</p></div></li>
 <li class="bloco" style="--cor:var(--ambar)"><div><h3>Aviso azul do Windows</h3><p>O Windows pode mostrar “O Windows protegeu o computador”. Isso acontece porque o instalador não tem um certificado pago. Clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>. Só faça isso com o arquivo baixado daqui.</p></div></li>
@@ -210,7 +216,8 @@ footer .meio{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-bet
 <details><summary>Os testes podem estragar o computador?</summary><p>Eles forçam as peças de propósito, como um jogo muito pesado. O teste para se a temperatura passar do limite, quando há sensor. Um computador com defeito pode travar ou reiniciar, então salve seus trabalhos antes. O teste do SSD grava dados e usa um pouco da vida útil dele.</p></details>
 <details><summary>As ventoinhas do meu PC vão aparecer?</summary><p>Depende da placa-mãe e de como elas estão ligadas. Ventoinhas em uma controladora com fio próprio podem não aparecer separadas. O aplicativo tem um passo para identificar cada uma antes de você usar as curvas.</p></details>
 <details><summary>Preciso entrar com o Google?</summary><p>Não. Entrar é opcional e serve para deixar o cadastro, as fotos e os resultados dos testes iguais nos seus aparelhos. Os dados ficam no seu próprio Google Drive, em uma pasta reservada ao aplicativo. Ele não consegue ver os seus outros arquivos.</p></details>
-<details><summary>Tem aplicativo para celular?</summary><p>Há um aplicativo Android em desenvolvimento, que mostra o computador ao vivo e o mesmo cadastro. Ele ainda não está disponível para baixar.</p></details>
+<details><summary>Tem aplicativo para celular?</summary><p>Tem para Android, e ele fica na parte <a href="#android">Baixar</a> desta página. Entre com a mesma conta Google nos dois aparelhos. Para ver o computador ao vivo, ligue também o “ao vivo no celular” no aplicativo do Windows.</p></details>
+<details><summary>Como instalar no Android?</summary><p>Baixe o arquivo pelo próprio celular e abra. Como ele não vem da Play Store, o Android pede para permitir a instalação de apps pelo navegador. Só permita para o arquivo baixado desta página e, se quiser, desligue a permissão depois.</p></details>
 <details><summary>Como desinstalar?</summary><p>Em Configurações, Aplicativos instalados, remova o Gamer Command Center. O PawnIO aparece separado na mesma lista, porque outros programas podem usar o mesmo driver. Os seus dados ficam na pasta <code>%LOCALAPPDATA%\GamerCommandCenter</code>, que você pode apagar depois.</p></details>
 <details><summary>Encontrei um problema. E agora?</summary><p>Mande um e-mail para <a href="mailto:diegotecnico09@gmail.com">diegotecnico09@gmail.com</a> com o modelo das peças e o que aconteceu. Um print ajuda muito.</p></details>
 </div>
@@ -263,26 +270,31 @@ telas.forEach(([nome,arquivo,texto],i)=>{
   abas.append(b);
 });
 
-// A versão publicada mais nova vem do GitHub: publicar um instalador lá já atualiza esta página.
-const botoes=document.querySelectorAll("[data-baixar]"),versoes=document.querySelectorAll("[data-versao]");
-fetch("https://api.github.com/repos/diegodev74/gamercommandcenter-site/releases/latest").then(r=>{
-  if(r.status===404){
-    botoes.forEach(b=>{b.textContent="Download em breve";b.removeAttribute("href");b.setAttribute("aria-disabled","true")});
-    return null;
+// Os arquivos vêm do GitHub: publicar um instalador ou um APK lá já atualiza esta página.
+// Cada botão usa a versão mais nova que tenha o arquivo dele.
+function mostrar(versoes,final,seletor,semArquivo,campoVersao,campoCodigo,complemento){
+  const botoes=document.querySelectorAll(seletor);
+  let versao,arquivo;
+  for(versao of versoes){arquivo=versao.assets.find(a=>a.name.toLowerCase().endsWith(final));if(arquivo)break}
+  if(!arquivo){
+    botoes.forEach(b=>{b.textContent=semArquivo;b.removeAttribute("href");b.setAttribute("aria-disabled","true")});
+    return;
   }
-  return r.ok?r.json():Promise.reject();
-}).then(v=>{
-  const arquivo=v&&v.assets.find(a=>a.name.toLowerCase().endsWith(".exe"));
-  if(!arquivo)return;
   botoes.forEach(b=>b.href=arquivo.browser_download_url);
-  const data=new Date(v.published_at).toLocaleDateString("pt-BR"),mb=Math.round(arquivo.size/1048576);
-  versoes.forEach(p=>p.textContent=`Versão ${v.tag_name.replace(/^v/,"")}, de ${data}, com ${mb} MB. Para Windows 10 e 11, 64 bits`);
+  const data=new Date(versao.published_at).toLocaleDateString("pt-BR"),mb=Math.round(arquivo.size/1048576);
+  const numero=(arquivo.name.match(/\d+\.\d+(\.\d+)?/)||[versao.tag_name.replace(/^v/,"")])[0];
+  document.querySelectorAll(campoVersao).forEach(p=>{p.textContent=`Versão ${numero}, de ${data}, com ${mb} MB${complemento}`;p.hidden=false});
   if(arquivo.digest){
-    const c=document.getElementById("codigo"),k=document.createElement("code");
+    const c=document.getElementById(campoCodigo),k=document.createElement("code");
     k.textContent=arquivo.digest.replace("sha256:","");
     c.append("Para conferir o arquivo (SHA-256): ",k);c.hidden=false;
   }
-}).catch(()=>botoes.forEach(b=>b.href="https://github.com/diegodev74/gamercommandcenter-site/releases/latest"));
+}
+fetch("https://api.github.com/repos/diegodev74/gamercommandcenter-site/releases").then(r=>r.ok?r.json():Promise.reject()).then(todas=>{
+  const versoes=todas.filter(v=>!v.draft&&!v.prerelease);
+  mostrar(versoes,".exe","[data-baixar]","Download em breve","[data-versao]","codigo",". Para Windows 10 e 11, 64 bits");
+  mostrar(versoes,".apk","[data-android]","Android em breve","[data-versao-android]","codigo-android","");
+}).catch(()=>{});
 </script>
 </body>
 </html>
